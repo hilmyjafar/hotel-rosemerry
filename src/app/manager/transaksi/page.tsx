@@ -1,0 +1,7 @@
+import { requireRole } from "@/lib/auth";
+import { getTransactionReport } from "@/lib/manager-reports";
+import { formatRupiah } from "@/lib/format";
+import { formatDateTimeId } from "@/lib/date";
+export default async function TransactionsPage(){
+  await requireRole("manager");
+  const rows=await getTransactionReport();return <div className="space-y-5"><div><h1 className="font-[family-name:var(--font-display)] text-3xl text-[var(--forest)]">Riwayat Transaksi</h1><p className="mt-1 text-sm text-black/55">Catatan pembayaran terbaru. Halaman ini hanya untuk melihat.</p></div><section className="rounded-xl bg-white p-5 ring-1 ring-black/5"><div className="overflow-x-auto"><table className="w-full min-w-[850px] text-sm"><thead><tr className="border-b text-left text-black/55"><th className="py-2">Tanggal</th><th>Nomor struk</th><th>Tamu</th><th>Reservasi</th><th>Metode</th><th>Jenis</th><th className="text-right">Jumlah</th><th>Penerima</th></tr></thead><tbody>{rows.map((x:any)=><tr key={x.id} className="border-b border-black/5"><td className="py-2">{formatDateTimeId(String(x.paid_at))}</td><td>{x.receipt_number}</td><td>{x.guest_name}</td><td>{x.reservation_code} · {x.room_number}</td><td className="capitalize">{x.payment_method}</td><td className="capitalize">{x.payment_type}</td><td className="text-right">{formatRupiah(Number(x.amount))}</td><td>{x.received_by}</td></tr>)}{!rows.length&&<tr><td colSpan={8} className="py-5 text-center text-black/50">Belum ada transaksi.</td></tr>}</tbody></table></div></section></div>}

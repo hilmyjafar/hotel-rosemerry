@@ -1,0 +1,11 @@
+import { formatRupiah } from "@/lib/format";
+
+type Row = Record<string, string | number | Date | null>;
+const labels: Record<string,string> = { report_date:"Tanggal", transactions:"Jumlah transaksi", total:"Total", reservation_code:"Kode reservasi", full_name:"Nama", room_number:"Kamar", check_in:"Check-in", check_out:"Check-out", total_price:"Tagihan", status:"Status", created_at:"Dibuat", type_name:"Tipe kamar", operational_status:"Kondisi", occupancy:"Okupansi", phone:"Telepon", email:"Email", total_stays:"Jumlah menginap", last_check_in:"Terakhir check-in", receipt_number:"Nomor struk", paid_at:"Tanggal bayar", payment_method:"Metode", payment_type:"Jenis", amount:"Jumlah" };
+const moneyKeys = new Set(["total","total_price","amount"]);
+const dateKeys = new Set(["report_date","check_in","check_out","created_at","last_check_in","paid_at"]);
+function cell(key:string,value:Row[string]) { if(value===null||value===undefined||value==="") return "—"; if(moneyKeys.has(key)) return formatRupiah(Number(value)); if(dateKeys.has(key)) { const d=new Date(value); return Number.isNaN(d.getTime())?String(value):new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeZone:"Asia/Jakarta"}).format(d); } return String(value); }
+export default function ReportPage({title,description,rows}:{title:string;description:string;rows:Row[]}) {
+ const keys=rows.length?Object.keys(rows[0]):[];
+ return <div className="space-y-5"><div><h1 className="font-[family-name:var(--font-display)] text-3xl text-[var(--forest)]">{title}</h1><p className="mt-1 text-sm opacity-70">{description}</p></div><div className="overflow-x-auto rounded-xl bg-white ring-1 ring-black/5"><table className="w-full text-sm"><thead><tr className="border-b border-black/10 text-left opacity-70">{keys.map(k=><th className="whitespace-nowrap px-4 py-3 font-medium" key={k}>{labels[k]??k}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr className="border-b border-black/5 last:border-0" key={i}>{keys.map(k=><td className="whitespace-nowrap px-4 py-3" key={k}>{cell(k,row[k])}</td>)}</tr>)}{rows.length===0&&<tr><td className="px-4 py-8 text-center opacity-60" colSpan={Math.max(keys.length,1)}>Belum ada data untuk ditampilkan.</td></tr>}</tbody></table></div><p className="text-xs opacity-60">Menampilkan maksimal 100 baris data terbaru. Halaman ini bersifat baca-saja.</p></div>;
+}

@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hotel Rosemerry
 
-## Getting Started
+Sistem operasional hotel berbasis Next.js, MySQL, dan Cloudinary untuk penyimpanan foto.
 
-First, run the development server:
+## Menjalankan secara lokal
+
+1. Install dependency: `npm ci`.
+2. Salin `.env.example` menjadi `.env.local`, lalu isi konfigurasi lokal.
+3. Siapkan database MySQL `hotel_management` beserta skema dasar. File di `database/` adalah migrasi tambahan; jalankan hanya pada skema yang sesuai dan ikuti catatan di masing-masing file.
+4. Jalankan `npm run dev`.
+
+Untuk membuat akun admin awal, isi `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env.local`, lalu jalankan:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx tsx scripts/seed-admin.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Password admin minimal 12 karakter. Skrip tidak menyediakan password bawaan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy ke Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Hubungkan repository GitHub ke Vercel dan pilih folder proyek ini sebagai root.
+2. Tambahkan environment variables dari `.env.example` di **Project Settings → Environment Variables**. Jangan masukkan `ADMIN_USERNAME` atau `ADMIN_PASSWORD` di Vercel kecuali memang menjalankan skrip seed secara sengaja.
+3. Pastikan MySQL memakai host yang dapat diakses dari Vercel. `localhost` atau server Laragon di laptop tidak dapat digunakan oleh deployment.
+4. Buat nilai acak untuk `SESSION_SECRET` dengan panjang minimal 32 karakter. Simpan semua kredensial hanya di pengaturan environment Vercel, jangan di GitHub atau chat.
+5. Isi kredensial Cloudinary untuk mengaktifkan upload foto kamar. Tanpa Cloudinary, fitur upload foto tidak tersedia.
+6. Deploy setelah database dan environment production siap.
 
-## Learn More
+Environment runtime yang diperlukan:
 
-To learn more about Next.js, take a look at the following resources:
+- `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+- `SESSION_SECRET`
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` untuk upload foto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pemeriksaan
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run lint`
+- `npm run build`
