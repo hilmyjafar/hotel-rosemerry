@@ -9,13 +9,13 @@ Sistem operasional hotel berbasis Next.js, MySQL, dan Cloudinary untuk penyimpan
 3. Siapkan database MySQL `hotel_management` beserta skema dasar. File di `database/` adalah migrasi tambahan; jalankan hanya pada skema yang sesuai dan ikuti catatan di masing-masing file.
 4. Jalankan `npm run dev`.
 
-Untuk membuat akun admin awal, isi `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env.local`, lalu jalankan:
+Untuk membuat akun admin awal, isi kredensial database serta `ADMIN_USERNAME` dan `ADMIN_PASSWORD` di `.env.local`, lalu jalankan:
 
 ```bash
 npx tsx scripts/seed-admin.ts
 ```
 
-Password admin minimal 12 karakter. Skrip tidak menyediakan password bawaan.
+Untuk TiDB Cloud, gunakan `DB_PORT=4000` dan `DB_SSL=true`. `DB_SSL` boleh `false` untuk MySQL Laragon lokal. Password admin minimal 12 karakter; skrip tidak menyediakan password bawaan. Setelah akun berhasil dibuat, gunakan username dan password itu di halaman login.
 
 ## Deploy ke Vercel
 
