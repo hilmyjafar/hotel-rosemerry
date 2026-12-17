@@ -21,7 +21,7 @@ Password admin minimal 12 karakter. Skrip tidak menyediakan password bawaan.
 
 1. Hubungkan repository GitHub ke Vercel dan pilih folder proyek ini sebagai root.
 2. Tambahkan environment variables dari `.env.example` di **Project Settings → Environment Variables**. Jangan masukkan `ADMIN_USERNAME` atau `ADMIN_PASSWORD` di Vercel kecuali memang menjalankan skrip seed secara sengaja.
-3. Pastikan MySQL memakai host yang dapat diakses dari Vercel. `localhost` atau server Laragon di laptop tidak dapat digunakan oleh deployment.
+3. Pastikan MySQL memakai host yang dapat diakses dari Vercel. `localhost` atau server Laragon di laptop tidak dapat digunakan oleh deployment. Koneksi production menggunakan TLS; TiDB Cloud Starter mendukung koneksi TLS dengan sertifikat CA bawaan Node.js.
 4. Buat nilai acak untuk `SESSION_SECRET` dengan panjang minimal 32 karakter. Simpan semua kredensial hanya di pengaturan environment Vercel, jangan di GitHub atau chat.
 5. Isi kredensial Cloudinary untuk mengaktifkan upload foto kamar. Tanpa Cloudinary, fitur upload foto tidak tersedia.
 6. Deploy setelah database dan environment production siap.
